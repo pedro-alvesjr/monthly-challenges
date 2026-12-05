@@ -2,5 +2,6 @@ from django.urls import path
 from . import views
 
 urlpatterns = [
-    path('<month>', views.months),
+    path('<int:month>', views.challenges_by_number),
+    path('<str:month>', views.challenges),
 ]

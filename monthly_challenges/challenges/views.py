@@ -1,7 +1,7 @@
-from django.http import HttpResponse, HttpResponseNotFound
+from django.http import HttpResponse, HttpResponseNotFound, HttpResponseRedirect
 from django.shortcuts import render
 
-challenges = {
+challenges_list = {
     'january': 'Read the Bible every day.',
     'february': 'Show love to someone new each week.',
     'march': 'Spend 10 minutes in prayer every morning.',
@@ -16,9 +16,14 @@ challenges = {
     'december': 'Give generously to someone in need.',
 }
 
-def months(request, month):
+def challenges_by_number(request, month):
+    challenges = list(challenges_list.keys())
+    redirect_month = challenges[month]
+    return HttpResponseRedirect('/challenges/' + redirect_month)
+
+def challenges(request, month):
     try:
-        challenges_text = challenges[month]
+        challenges_text = challenges_list[month]
     except:
-        return HttpResponseNotFound
+        return HttpResponseNotFound('Enter a valid month.')
     return HttpResponse(challenges_text)

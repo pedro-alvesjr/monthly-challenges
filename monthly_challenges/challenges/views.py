@@ -1,32 +1,24 @@
 from django.http import HttpResponse, HttpResponseNotFound
 from django.shortcuts import render
 
+challenges = {
+    'january': 'Read the Bible every day.',
+    'february': 'Show love to someone new each week.',
+    'march': 'Spend 10 minutes in prayer every morning.',
+    'april': 'Write down one thing you are grateful for daily.',
+    'may': 'Encourage a friend with a kind message each week.',
+    'june': 'Serve someone in your community once a week.',
+    'july': 'Read a chapter of Proverbs each day.',
+    'august': 'Fast from social media one day a week.',
+    'september': 'Memorize one Bible verse each week.',
+    'october': 'Pray for a different person every day.',
+    'november': 'Thank someone who has helped you each week.',
+    'december': 'Give generously to someone in need.',
+}
+
 def months(request, month):
-    challenges_text = None
-    if month == 'january':
-        challenges_text = 'Read the Bible every day.'
-    elif month == 'february':
-        challenges_text = 'Show love to someone new each week.'
-    elif month == 'march':
-        challenges_text = 'Spend 10 minutes in prayer every morning.'
-    elif month == 'april':
-        challenges_text = 'Write down one thing you are grateful for daily.'
-    elif month == 'may':
-        challenges_text = 'Encourage a friend with a kind message each week.'
-    elif month == 'june':
-        challenges_text = 'Serve someone in your community once a week.'
-    elif month == 'july':
-        challenges_text = 'Read a chapter of Proverbs each day.'
-    elif month == 'august':
-        challenges_text = 'Fast from social media one day a week.'
-    elif month == 'september':
-        challenges_text = 'Memorize one Bible verse each week.'
-    elif month == 'october':
-        challenges_text = 'Pray for a different person every day.'
-    elif month == 'november':
-        challenges_text = 'Thank someone who has helped you each week.'
-    elif month == 'december':
-        challenges_text = 'Give generously to someone in need.'
-    else:
-        return HttpResponseNotFound('Choose a valid month.')
+    try:
+        challenges_text = challenges[month]
+    except:
+        return HttpResponseNotFound
     return HttpResponse(challenges_text)

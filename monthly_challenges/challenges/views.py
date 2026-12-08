@@ -18,7 +18,11 @@ challenges_list = {
 
 def challenges_by_number(request, month):
     challenges = list(challenges_list.keys())
-    redirect_month = challenges[month]
+
+    if month > len(challenges):
+        return HttpResponseNotFound
+
+    redirect_month = challenges[month - 1]
     return HttpResponseRedirect('/challenges/' + redirect_month)
 
 def challenges(request, month):

@@ -17,6 +17,18 @@ challenges_list = {
     'december': 'Give generously to someone in need.',
 }
 
+def index(request):
+    list_items = ''
+    months = list(challenges_list.keys())
+
+    for month in months:
+        capitalized_month = month.capitalize()
+        redirect_month = reverse('month-challenge', args=[month])
+        list_items += f'<li><a href="{redirect_month}">{capitalized_month}</a></li>'
+
+    response_data = f'<ul>{list_items}</ul>'
+    return HttpResponse(response_data)
+
 def challenges_by_number(request, month):
     challenges = list(challenges_list.keys())
 
@@ -34,3 +46,4 @@ def challenges(request, month):
     except:
         return HttpResponseNotFound('<h1>Enter a valid month.</h1>')
     return HttpResponse(challenges_response)
+

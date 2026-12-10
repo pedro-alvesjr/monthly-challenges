@@ -1,5 +1,6 @@
 from django.http import HttpResponse, HttpResponseNotFound, HttpResponseRedirect
 from django.shortcuts import render
+from django.urls import reverse
 
 challenges_list = {
     'january': 'Read the Bible every day.',
@@ -20,10 +21,11 @@ def challenges_by_number(request, month):
     challenges = list(challenges_list.keys())
 
     if month > len(challenges):
-        return HttpResponseNotFound
+        return HttpResponseNotFound('Enter a valid month.')
 
     redirect_month = challenges[month - 1]
-    return HttpResponseRedirect('/challenges/' + redirect_month)
+    redirect_path = reverse('month-challenge', args=[redirect_month])
+    return HttpResponseRedirect(redirect_path)
 
 def challenges(request, month):
     try:

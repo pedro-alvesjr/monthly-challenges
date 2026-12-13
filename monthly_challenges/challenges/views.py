@@ -1,6 +1,7 @@
 from django.http import HttpResponse, HttpResponseNotFound, HttpResponseRedirect
 from django.shortcuts import render
 from django.urls import reverse
+from django.template.loader import render_to_string
 
 challenges_list = {
     'january': 'Read the Bible every day.',
@@ -42,7 +43,7 @@ def challenges_by_number(request, month):
 def challenges(request, month):
     try:
         challenges_text = challenges_list[month]
-        challenges_response = f'<h1>{challenges_text}</h1>'
+        challenges_response = render_to_string('challenges/challenge.html')
     except:
         return HttpResponseNotFound('<h1>Enter a valid month.</h1>')
     return HttpResponse(challenges_response)

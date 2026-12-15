@@ -42,6 +42,10 @@ def challenges_by_number(request, month):
 def challenges(request, month):
     try:
         challenges_text = challenges_list[month]
-        return render(request, 'challenges/challenge.html')
+        return render(request, 'challenges/challenge.html',
+        {
+            'text': challenges_text,
+         }
+        )
     except:
         return HttpResponseNotFound('<h1>Enter a valid month.</h1>')

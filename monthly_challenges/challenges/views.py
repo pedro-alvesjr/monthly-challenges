@@ -42,9 +42,11 @@ def challenges_by_number(request, month):
 def challenges(request, month):
     try:
         challenges_text = challenges_list[month]
+        capitalized_month = month.capitalize()
         return render(request, 'challenges/challenge.html',
         {
             'text': challenges_text,
+            'month': capitalized_month
          }
         )
     except:

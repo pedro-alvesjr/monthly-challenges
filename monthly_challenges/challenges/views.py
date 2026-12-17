@@ -18,11 +18,10 @@ challenges_list = {
 }
 
 def index(request):
-    list_items = ''
     months = list(challenges_list.keys())
 
     response_data = render(request, 'challenges/index.html', {
-        
+        'months': months
     })
     return HttpResponse(response_data)
 

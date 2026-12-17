@@ -21,12 +21,9 @@ def index(request):
     list_items = ''
     months = list(challenges_list.keys())
 
-    for month in months:
-        capitalized_month = month.capitalize()
-        redirect_month = reverse('month-challenge', args=[month])
-        list_items += f'<li><a href="{redirect_month}">{capitalized_month}</a></li>'
-
-    response_data = f'<ul>{list_items}</ul>'
+    response_data = render(request, 'challenges/index.html', {
+        
+    })
     return HttpResponse(response_data)
 
 def challenges_by_number(request, month):

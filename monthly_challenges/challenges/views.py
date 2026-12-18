@@ -14,7 +14,7 @@ challenges_list = {
     'september': 'Memorize one Bible verse each week.',
     'october': 'Pray for a different person every day.',
     'november': 'Thank someone who has helped you each week.',
-    'december': 'Give generously to someone in need.',
+    'december': None,
 }
 
 def index(request):
